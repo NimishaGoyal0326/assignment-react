@@ -11,15 +11,19 @@ export default function TeamSection() {
   return (
     <section id="team" className="py-20 px-4 bg-gray-50">
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-5xl font-bold mb-4 text-center">Tomorrow should be better than today</h2>
-        <p className="text-center text-xl text-gray-600 mb-16">
+        <h2 className="text-5xl font-bold mb-4 text-center animate-fade-in">Tomorrow should be better than today</h2>
+        <p className="text-center text-xl text-gray-600 mb-16 animate-fade-in" style={{animationDelay: '0.1s'}}>
           Meet the exceptional team driving innovation and collaboration
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12">
           {team.map((member, index) => (
-            <div key={index} className="flex flex-col items-center text-center hover:transform hover:scale-105 transition duration-300">
-              <div className={`${member.color} w-32 h-32 rounded-full flex items-center justify-center text-white text-5xl font-bold mb-6 shadow-lg`}>
+            <div 
+              key={index} 
+              className="flex flex-col items-center text-center hover:transform hover:scale-105 transition duration-300 animate-fade-in"
+              style={{animationDelay: `${0.1 + index * 0.1}s`}}
+            >
+              <div className={`${member.color} w-32 h-32 rounded-full flex items-center justify-center text-white text-5xl font-bold mb-6 shadow-lg hover:shadow-2xl transition transform`}>
                 {member.initials}
               </div>
               <h3 className="text-2xl font-bold text-gray-900 mb-2">{member.name}</h3>
